@@ -1,72 +1,40 @@
-# Klasik Görüntü İşleme ile Hücre Segmentasyonu, Sayımı ve Zamansal Analizi
+# Hücre Segmentasyonu ve Sayımı – Görüntü İşleme Ara Sınav Projesi
 
-Görüntü İşleme dersi, yüksek lisans ara sınav projesi.
-Cell Tracking Challenge **Fluo-N2DH-GOWT1** veri setindeki floresan mikroskop görüntülerinde hücreleri
-yalnızca klasik yöntemlerle (yoğunluk dönüşümü, uzamsal filtreleme, eşikleme, morfoloji,
-distance transform + watershed) segmente edip sayan bir sistemdir. Derin öğrenme kullanılmaz.
+Cell Tracking Challenge Fluo-N2DH-GOWT1 veri setindeki floresan mikroskop görüntülerinde hücreleri klasik görüntü işleme yöntemleriyle sayan bir pipeline. Derin öğrenme kullanılmadı.
 
-## Veri seti
+## Sonuçlar
 
-- Sayfa: https://celltrackingchallenge.net/2d-datasets/
-- Eğitim arşivi: https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip
-- Notebook, veri seti `data/Fluo-N2DH-GOWT1/` altında yoksa arşivi kendisi indirip açar.
-  Farklı bir konum kullanmak için `CTC_DATA_ROOT` ortam değişkeni tanımlanabilir.
-- Veri setinin görüntüleri ve anotasyonları bu repoya **yüklenmez** (`.gitignore`).
+| Yöntem | Doğrulama MAE | Test MAE |
+|---|---|---|
+| Baseline (Otsu + bağlı bileşen) | 8.4 | 7.2 |
+| Nihai pipeline | 1.4 | 1.8 |
 
-## Tekrarlanabilirlik
+Nihai pipeline: histogram eşitleme → Gaussian 9×9 → K-means (k=3) → dilation (5×5) + delik doldurma → 250 pikselden küçük nesnelerin elenmesi → bağlı bileşen sayımı. Parametreler `final_pipeline.json` dosyasında.
 
-- **Random seed:** `27024 + 2026 = 29050` (öğrenci numarasının son 5 hanesi + 2026)
-- Geliştirme: sekans 01'den 10 kare, doğrulama: sekans 01'den 5 kare, test: sekans 02'den 3 × 5 ardışık kare
-- Seçim kuralları ve deterministik tekrar prosedürü notebook'un 2. bölümünde açıklanır. Sonuç: `selected_frames.csv`
+## Çalıştırma
 
-## Kurulum ve çalıştırma
+Python 3.13 ile çalıştırıldı.
 
-```bash
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+```
 pip install -r requirements.txt
-jupyter notebook main.ipynb
 ```
 
-Google Colab'da: notebook'u açın, ilk hücreden önce `!pip install -q tifffile` çalıştırın.
-Veri seti otomatik indirilir. Üretilen CSV/JSON dosyalarını GitHub'a eklemek için indirin.
+Veri seti `data/Fluo-N2DH-GOWT1/` klasöründe yoksa notebook kendisi indiriyor. `main.ipynb` yukarıdan aşağı çalıştırılıyor.
 
-### Çalıştırma sırası (tek notebook, yukarıdan aşağı)
+Seed: 29050 (27024 + 2026). Seçilen kareler `selected_frames.csv` dosyasında.
 
-1. **Bölüm 0–7:** veri seçimi, referanslar, baseline, deneyler, doğrulama ve nihai pipeline seçimi
-2. **Bölüm 8 (kilit):** test tahminleri referanslar okunmadan `test_predictions_locked.csv` dosyasına yazılır.
-   Ardından **ayrı bir commit** atılır:
-   ```bash
-   git add final_pipeline.json test_predictions_locked.csv experiments.csv validation_results.csv selected_frames.csv main.ipynb plots/ results/
-   git commit -m "Lock final pipeline and test predictions (before reading test references)"
-   git push
-   ```
-3. **Bölüm 9–10:** `RUN_TEST_EVALUATION = True` yapılır ve notebook yeniden çalıştırılır. Kilitli tahminler
-   yeniden hesaplananlarla birebir karşılaştırılır (farklıysa hata verir). Test metrikleri, zamansal analiz
-   ve hata örnekleri üretilir. Ardından ikinci commit atılır.
+## Commit sırası
 
-GitHub'a göndermeden önce notebook çıktılarını temizleyin (veri seti görüntüleri gömülmesin):
-```bash
-jupyter nbconvert --clear-output --inplace main.ipynb
-```
+- `50a650b`: nihai pipeline ve test tahminleri, test referansları okunmadan kaydedildi.
+- Sonraki commit: test değerlendirmesi, zamansal analiz, notebook açıklamalarının düzenlenmesi.
 
-## Nihai pipeline
+## Dosyalar
 
-Aşamaların sırası `final_pipeline.json` içinde kayıtlıdır:
-yoğunluk dönüşümü → filtre → segmentasyon → morfoloji → (delik doldurma) → küçük nesne eleme →
-(distance transform + watershed) → etiket sayımı.
-Seçilen yöntem ve parametreler doğrulama MAE'sine göre otomatik belirlenir. Ayrıntılar raporda ve
-`validation_results.csv` dosyasındadır.
+- `experiments.csv`: geliştirme kümesindeki deneyler
+- `validation_results.csv`: aday pipeline'ların doğrulama sonuçları
+- `final_pipeline.json`: nihai pipeline ve baseline parametreleri, kütüphane sürümleri
+- `test_predictions_locked.csv`: kilitli test tahminleri
+- `test_results.csv`: test referanslarıyla karşılaştırma
+- `plots/`, `results/`: grafikler ve ek tablolar
 
-## Üretilen dosyalar
-
-| Dosya | İçerik |
-|---|---|
-| `selected_frames.csv` | Seçilen kareler, veri grubu, test bloğu, seed |
-| `experiments.csv` | Kontrollü deneyler: yöntem, parametre, dev MAE/RMSE/Bias/süre |
-| `validation_results.csv` | 3 aday pipeline + baseline doğrulama sonuçları ve seçim |
-| `final_pipeline.json` | Nihai ve baseline konfigürasyonları, kütüphane sürümleri |
-| `test_predictions_locked.csv` | Test referansları okunmadan kaydedilen tahminler |
-| `test_results.csv` | Kilitli tahminler + referans sayılar + hatalar |
-| `results/` | Ek tablolar (veri inceleme, kare bazında doğrulama, test özeti, zamansal analiz) |
-| `plots/` | Grafikler: deney MAE'leri, parametre taramaları, akış diyagramı, zamansal sayım, hata grafiği |
-| `figures/` | Veri setinden görüntü içeren rapor şekilleri (GitHub'a yüklenmez) |
+Veri setine ait görüntüler repoya eklenmedi.

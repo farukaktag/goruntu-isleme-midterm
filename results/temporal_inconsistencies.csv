@@ -1,0 +1,9 @@
+block,frames,series,pred_change,ref_change
+B1,t031→t032,baseline_pred,2,0
+B2,t042→t043,baseline_pred,-2,0
+B2,t043→t044,baseline_pred,3,-1
+B2,t043→t044,final_pred,2,-1
+B2,t044→t045,final_pred,-2,0
+B3,t085→t086,baseline_pred,-2,0
+B3,t086→t087,baseline_pred,6,1
+B3,t088→t089,final_pred,1,-1
