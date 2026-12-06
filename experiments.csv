@@ -1,0 +1,60 @@
+Deney ID,Grup,Değişen,Yoğunluk,Filtre,Segment.,Morfoloji,Param.,Count MAE,RMSE,Bias,Exact Acc,Süre (ms)
+E01,Baseline min. alan,min_area=0,Orijinal,Yok,Otsu,Yok,min_area=0,782.7,792.517,782.7,0.0,18.3
+E02,Baseline min. alan,min_area=50,Orijinal,Yok,Otsu,Yok,min_area=50,3.9,4.889,-0.3,0.1,33.5
+E03,Baseline min. alan,min_area=100,Orijinal,Yok,Otsu,Yok,min_area=100,6.2,7.211,-6.0,0.1,32.6
+E04,Baseline min. alan,min_area=200,Orijinal,Yok,Otsu,Yok,min_area=200,8.7,9.061,-8.7,0.0,36.6
+E05,Baseline min. alan,min_area=400,Orijinal,Yok,Otsu,Yok,min_area=400,10.8,11.091,-10.8,0.0,33.0
+E06,Baseline min. alan,min_area=800,Orijinal,Yok,Otsu,Yok,min_area=800,11.6,11.958,-11.6,0.0,33.7
+E07,Yoğunluk,Orijinal,Orijinal,Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,9.2,9.859,-9.2,0.0,55.3
+E08,Yoğunluk,Contrast stretching,Stretch(p1–p99.5),Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,7.0,7.389,-7.0,0.0,68.6
+E09,Yoğunluk,Histogram equalization,Hist. Eq.,Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,1.0,1.342,0.4,0.3,54.9
+E10,Yoğunluk,CLAHE clip=2,"CLAHE(clip=2.0,tile=8)",Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,6.4,6.618,-6.4,0.0,54.7
+E11,Yoğunluk,CLAHE clip=4,"CLAHE(clip=4.0,tile=8)",Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,6.0,6.181,-6.0,0.0,55.6
+E12,Yoğunluk,Gamma 0.5,Gamma(0.5),Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,5.1,5.413,-5.1,0.0,54.1
+E13,Yoğunluk,Gamma 0.3,Gamma(0.3),Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,1.5,2.025,-1.3,0.4,55.4
+E14,Yoğunluk,Log dönüşümü,Log,Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,1.5,2.025,-1.3,0.4,57.5
+E15,Yoğunluk,Histogram matching,Hist. Matching,Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,8.3,8.396,-8.3,0.0,72.5
+E16,Filtre,Filtre yok,Hist. Eq.,Yok,Otsu,Yok + delik doldurma,min_area=250,43.9,48.813,43.9,0.0,68.1
+E17,Filtre,Gaussian 5×5,Hist. Eq.,Gauss 5×5,Otsu,Yok + delik doldurma,min_area=250,1.1,1.378,1.1,0.2,57.3
+E18,Filtre,Gaussian 9×9,Hist. Eq.,Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,1.0,1.342,0.4,0.3,55.5
+E19,Filtre,Gaussian 15×15,Hist. Eq.,Gauss 15×15,Otsu,Yok + delik doldurma,min_area=250,1.0,1.342,0.4,0.3,55.0
+E20,Filtre,Gaussian 21×21,Hist. Eq.,Gauss 21×21,Otsu,Yok + delik doldurma,min_area=250,1.1,1.378,0.3,0.2,55.3
+E21,Filtre,Median 5×5,Hist. Eq.,Median 5×5,Otsu,Yok + delik doldurma,min_area=250,33.9,34.382,33.9,0.0,60.7
+E22,Filtre,Median 9×9,Hist. Eq.,Median 9×9,Otsu,Yok + delik doldurma,min_area=250,26.9,27.094,26.9,0.0,79.0
+E23,Filtre,Sharpen 3×3,Hist. Eq.,Sharpen 3×3,Otsu,Yok + delik doldurma,min_area=250,43.9,48.813,43.9,0.0,72.2
+E24,Filtre,Gaussian 9×9 → Unsharp,Hist. Eq.,"Gauss 9×9 → Unsharp(k=15,a=1.0)",Otsu,Yok + delik doldurma,min_area=250,1.1,1.304,0.9,0.1,59.3
+E25,Segmentasyon,Otsu,Hist. Eq.,Gauss 9×9,Otsu,Yok + delik doldurma,min_area=250,1.0,1.342,0.4,0.3,58.5
+E26,Segmentasyon,Sabit T=40,Hist. Eq.,Gauss 9×9,Sabit(T=40),Yok + delik doldurma,min_area=250,17.7,17.824,-17.7,0.0,46.1
+E27,Segmentasyon,Sabit T=70,Hist. Eq.,Gauss 9×9,Sabit(T=70),Yok + delik doldurma,min_area=250,40.1,41.894,40.1,0.0,52.0
+E28,Segmentasyon,Sabit T=100,Hist. Eq.,Gauss 9×9,Sabit(T=100),Yok + delik doldurma,min_area=250,18.8,20.12,18.8,0.0,60.6
+E29,Segmentasyon,Sabit T=130,Hist. Eq.,Gauss 9×9,Sabit(T=130),Yok + delik doldurma,min_area=250,1.9,2.168,1.9,0.0,60.3
+E30,Segmentasyon,Sabit T=160,Hist. Eq.,Gauss 9×9,Sabit(T=160),Yok + delik doldurma,min_area=250,1.0,1.095,0.6,0.1,56.6
+E31,Segmentasyon,"Adaptif block=101, C=-10",Hist. Eq.,Gauss 9×9,"Adaptif(b=101,C=-10)",Yok + delik doldurma,min_area=250,97.5,98.621,97.5,0.0,65.0
+E32,Segmentasyon,"Adaptif block=201, C=-10",Hist. Eq.,Gauss 9×9,"Adaptif(b=201,C=-10)",Yok + delik doldurma,min_area=250,102.2,102.654,102.2,0.0,66.1
+E33,Segmentasyon,"Adaptif block=201, C=-20",Hist. Eq.,Gauss 9×9,"Adaptif(b=201,C=-20)",Yok + delik doldurma,min_area=250,17.0,17.533,17.0,0.0,66.2
+E34,Segmentasyon,"Adaptif block=301, C=-10",Hist. Eq.,Gauss 9×9,"Adaptif(b=301,C=-10)",Yok + delik doldurma,min_area=250,92.5,92.934,92.5,0.0,83.0
+E35,Segmentasyon,K-means k=2,Hist. Eq.,Gauss 9×9,K-means(k=2),Yok + delik doldurma,min_area=250,1.0,1.342,0.4,0.3,90.0
+E36,Segmentasyon,K-means k=3 (üst küme),Hist. Eq.,Gauss 9×9,K-means(k=3),Yok + delik doldurma,min_area=250,0.9,1.049,0.7,0.2,92.2
+E37,Morfoloji,"Morfoloji yok, delik doldurma yok",Hist. Eq.,Gauss 9×9,K-means(k=3),Yok,min_area=250,0.9,1.049,0.7,0.2,72.2
+E38,Morfoloji,Yalnızca delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),Yok + delik doldurma,min_area=250,0.9,1.049,0.7,0.2,94.0
+E39,Morfoloji,Opening 5 + delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),open(5) + delik doldurma,min_area=250,1.2,1.342,0.6,0.0,96.5
+E40,Morfoloji,Opening 11 + delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),open(11) + delik doldurma,min_area=250,1.3,1.449,0.1,0.1,95.3
+E41,Morfoloji,Closing 7 + delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),close(7) + delik doldurma,min_area=250,1.0,1.265,0.4,0.2,94.7
+E42,Morfoloji,Opening 5 → Closing 5 + delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),open(5) → close(5) + delik doldurma,min_area=250,1.1,1.14,0.5,0.0,95.5
+E43,Morfoloji,Closing 5 → Opening 5 + delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),close(5) → open(5) + delik doldurma,min_area=250,1.0,1.095,0.8,0.1,95.1
+E44,Morfoloji,Erosion 5 + delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),erode(5) + delik doldurma,min_area=250,1.0,1.183,0.2,0.2,99.9
+E45,Morfoloji,Dilation 5 + delik doldurma,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,min_area=250,0.8,1.183,0.6,0.4,102.0
+E46,Min. alan,min_area=100,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,min_area=100,2.0,2.191,2.0,0.1,104.5
+E47,Min. alan,min_area=200,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,min_area=200,0.9,1.225,0.7,0.3,98.1
+E48,Min. alan,min_area=300,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,min_area=300,0.8,1.183,0.6,0.4,93.3
+E49,Min. alan,min_area=500,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,min_area=500,0.9,1.225,0.5,0.3,92.7
+E50,Min. alan,min_area=800,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,min_area=800,0.9,1.225,0.5,0.3,97.0
+E51,Ayırma,Watershed min_dist=15,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=15, smooth=2.0)",1.3,1.643,1.3,0.1,272.5
+E52,Ayırma,Watershed min_dist=20,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=20, smooth=2.0)",1.1,1.378,1.1,0.2,264.4
+E53,Ayırma,Watershed min_dist=25,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=25, smooth=2.0)",0.9,1.225,0.9,0.3,265.7
+E54,Ayırma,Watershed min_dist=30,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=30, smooth=2.0)",0.7,1.14,0.7,0.5,261.7
+E55,Ayırma,Watershed min_dist=40,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=40, smooth=2.0)",0.7,1.14,0.7,0.5,268.0
+E56,Ayırma,Watershed h-maxima h=2,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(h-maxima h=2, smooth=2.0)",1.4,1.897,1.4,0.1,590.8
+E57,Ayırma,Watershed h-maxima h=4,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(h-maxima h=4, smooth=2.0)",0.9,1.225,0.9,0.3,595.9
+E58,Ayırma,"Watershed min_dist=30, smooth=0",Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=30, smooth=0)",0.8,1.183,0.8,0.4,237.6
+E59,Aday pipeline,C: segmentasyon → Sabit(T=160),Hist. Eq.,Gauss 9×9,Sabit(T=160),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=30, smooth=2.0)",1.0,1.732,1.0,0.4,222.4

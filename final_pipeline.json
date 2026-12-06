@@ -1,0 +1,71 @@
+{
+  "seed": 29050,
+  "selected_pipeline": "Pipeline A",
+  "experiment_id": "E45",
+  "steps_order": [
+    "intensity",
+    "filter",
+    "segment",
+    "morph",
+    "fill_holes",
+    "min_area",
+    "separate",
+    "count(connected components / watershed labels)"
+  ],
+  "final_config": {
+    "intensity": {
+      "method": "histeq"
+    },
+    "filter": [
+      {
+        "method": "gaussian",
+        "ksize": 9
+      }
+    ],
+    "segment": {
+      "method": "kmeans",
+      "k": 3,
+      "fg_clusters": 1
+    },
+    "morph": [
+      [
+        "dilate",
+        5
+      ]
+    ],
+    "fill_holes": true,
+    "min_area": 250,
+    "separate": {
+      "method": "none"
+    }
+  },
+  "baseline_id": "E02",
+  "baseline_config": {
+    "intensity": {
+      "method": "none"
+    },
+    "filter": [],
+    "segment": {
+      "method": "otsu"
+    },
+    "morph": [],
+    "fill_holes": false,
+    "min_area": 50,
+    "separate": {
+      "method": "none"
+    }
+  },
+  "hist_match_reference_frame_dev": 75,
+  "validation": {
+    "Validation MAE": 1.4,
+    "Validation RMSE": 1.612,
+    "Ortalama süre (ms)": 97.1
+  },
+  "versions": {
+    "python": "3.13.17",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,5 @@
+Pipeline,Deney ID,Yoğunluk,Filtre,Segment.,Morfoloji,Param.,Validation MAE,Validation RMSE,Bias,Ortalama süre (ms),Karmaşıklık,Dev MAE,Seçim
+Pipeline A,E45,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,min_area=250,1.4,1.612,1.0,97.1,6.0,0.8,SEÇİLDİ
+Pipeline C,E59,Hist. Eq.,Gauss 9×9,Sabit(T=160),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=30, smooth=2.0)",1.4,1.612,1.0,226.0,8.0,1.0,
+Pipeline B,E54,Hist. Eq.,Gauss 9×9,K-means(k=3),dilate(5) + delik doldurma,"min_area=250; Watershed(min_dist=30, smooth=2.0)",1.6,1.789,1.2,266.1,8.0,0.7,
+Baseline (referans),E02,,,,,,8.4,10.178,-7.2,32.2,,,—

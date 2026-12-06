@@ -1,0 +1,11 @@
+# Veri seti yeniden dağıtılmaz
+data/
+*.zip
+*.tif
+*.tiff
+# Veri setinden görüntü içeren rapor şekilleri
+figures/
+# Ortam
+.venv/
+__pycache__/
+.ipynb_checkpoints/
